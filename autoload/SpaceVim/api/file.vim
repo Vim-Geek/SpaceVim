@@ -342,7 +342,7 @@ function! s:self.read(fname) abort
 endfunction
 
 function! s:self.ls(dir, if_file_only) abort
-  let items = s:vim_comp.globpath(a:dir, '*')
+  let items = s:self.__cmp.globpath(a:dir, '*')
   if a:if_file_only
     let items = filter(items, '!isdirectory(v:val)')
   endif

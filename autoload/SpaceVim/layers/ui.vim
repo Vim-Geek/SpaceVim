@@ -85,8 +85,8 @@ function! SpaceVim#layers#ui#plugins() abort
         \ [g:_spacevim_root_dir . 'bundle/tagbar-makefile.vim',
         \ {'merged': 0}],
         \ [g:_spacevim_root_dir . 'bundle/tagbar-proto.vim', {'merged': 0}],
-        \ [g:_spacevim_root_dir . 'bundle/vim-startify',
-        \ {'loadconf' : 1, 'merged' : 0}],
+        \ ['mhinz/vim-startify',                  {'loadconf' : 1, 'merged' : 0}],
+        \ ['lukas-reineke/indent-blankline.nvim', {'merged': 0, 'loadconf' : 1}],
         \ [g:_spacevim_root_dir . 'bundle/vim-better-whitespace',
         \ { 'on_cmd' : [
           \ 'StripWhitespace',
@@ -96,20 +96,9 @@ function! SpaceVim#layers#ui#plugins() abort
           \ ]}],
           \ ]
   call add(plugins, [g:_spacevim_root_dir . 'bundle/neomru.vim', {'merged' : 0}])
-  if (has('nvim-0.5.0') && s:NVIM_VERSION.is_release_version())
-        \ || has('nvim-0.6.0')
-    " call add(plugins, [g:_spacevim_root_dir . 'bundle/indent-blankline.nvim',
-          " \ { 'merged' : 0, 'on_event' : ['BufReadPost']}])
-  else
-    call add(plugins, [g:_spacevim_root_dir . 'bundle/indentLine',
-          \ { 'merged' : 0}])
-  endif
   if !SpaceVim#layers#isLoaded('core#statusline')
-    " call add(plugins, [g:_spacevim_root_dir . 'bundle/vim-airline',
-          " \ { 'merged' : 0,
-          " \ 'loadconf' : 1}])
-    " call add(plugins, [g:_spacevim_root_dir . 'bundle/vim-airline-themes',
-          " \ { 'merged' : 0}])
+    call add(plugins, ['vim-airline/vim-airline', { 'merged' : 0, 'loadconf' : 1, 'loadconf_before': 1}])
+    call add(plugins, ['vim-airline/vim-airline-themes', { 'merged' : 0}])
   endif
   if s:enable_scrollbar
     call add(plugins, [g:_spacevim_root_dir . 'bundle/scrollbar.vim',

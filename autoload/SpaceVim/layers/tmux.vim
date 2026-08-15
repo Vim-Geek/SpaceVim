@@ -44,13 +44,11 @@ endif
 let s:enable_tmux_clipboard = 0
 
 function! SpaceVim#layers#tmux#plugins() abort
-  let plugins = [
-        \ [g:_spacevim_root_dir . 'bundle/vim-tmux-navigator', { 'on_cmd': [
-          \ 'TmuxNavigateLeft', 'TmuxNavigateDown', 'TmuxNavigateUp',
-          \ 'TmuxNavigateRight'] }],
-          \ ]
+  let plugins = []
+  call add(plugins, ['christoomey/vim-tmux-navigator', { 'on_cmd': [ 'TmuxNavigateLeft', 'TmuxNavigateDown', 'TmuxNavigateUp', 'TmuxNavigateRight'] }])
   call add(plugins, ['tmux-plugins/vim-tmux', {'on_ft' : 'tmux'}])
-  call add(plugins, ['edkolev/tmuxline.vim', {'merged' : 0}])
+  " call add(plugins, ['ericpruitt/tmux.vim', {'rtp': 'vim/'}])
+  " call add(plugins, ['edkolev/tmuxline.vim', {'merged' : 0}])
   return plugins
 endfunction
 
@@ -147,21 +145,10 @@ let s:tmuxline_separators_alt = g:spacevim_statusline_iseparator
 let s:tmux_navigator_modifier = 'ctrl'
 
 function! SpaceVim#layers#tmux#set_variable(var) abort
-
-  let s:tmuxline_separators = get(a:var,
-        \ 'tmuxline_separators',
-        \ g:spacevim_statusline_separator)
-
-  let s:tmuxline_separators_alt = get(a:var,
-        \ 'tmuxline_separators_alt',
-        \ g:spacevim_statusline_iseparator)
-
-  let s:tmux_navigator_modifier = get(a:var,
-        \ 'tmux_navigator_modifier',
-        \ s:tmux_navigator_modifier)
-  let s:enable_tmux_clipboard = get(a:var,
-        \ 'enable_tmux_clipboard',
-        \ s:enable_tmux_clipboard)
+  let s:tmuxline_separators = get(a:var, 'tmuxline_separators', g:spacevim_statusline_separator)
+  let s:tmuxline_separators_alt = get(a:var, 'tmuxline_separators_alt', g:spacevim_statusline_iseparator)
+  let s:tmux_navigator_modifier = get(a:var, 'tmux_navigator_modifier', s:tmux_navigator_modifier)
+  let s:enable_tmux_clipboard = get(a:var, 'enable_tmux_clipboard', s:enable_tmux_clipboard)
 endfunction
 
 

@@ -51,7 +51,7 @@ let s:teal_interpreter = 'tl'
 
 function! SpaceVim#layers#lang#teal#plugins() abort
   let plugins = []
-  call add(plugins, [g:_spacevim_root_dir . 'bundle/vim-teal', {'merged' : 0}])
+  call add(plugins, ['teal-language/vim-teal', {'merged' : 0}])
   return plugins
 endfunction
 
@@ -68,18 +68,10 @@ endfunction
 function! s:language_specified_mappings() abort
   call SpaceVim#mapping#space#langSPC('nmap', ['l','r'], 'call SpaceVim#plugins#runner#open()', 'execute current file', 1)
   let g:_spacevim_mappings_space.l.s = {'name' : '+Send'}
-  call SpaceVim#mapping#space#langSPC('nmap', ['l','s', 'i'],
-        \ 'call SpaceVim#plugins#repl#start("teal")',
-        \ 'start REPL process', 1)
-  call SpaceVim#mapping#space#langSPC('nmap', ['l','s', 'l'],
-        \ 'call SpaceVim#plugins#repl#send("line")',
-        \ 'send line and keep code buffer focused', 1)
-  call SpaceVim#mapping#space#langSPC('nmap', ['l','s', 'b'],
-        \ 'call SpaceVim#plugins#repl#send("buffer")',
-        \ 'send buffer and keep code buffer focused', 1)
-  call SpaceVim#mapping#space#langSPC('nmap', ['l','s', 's'],
-        \ 'call SpaceVim#plugins#repl#send("selection")',
-        \ 'send selection and keep code buffer focused', 1)
+  call SpaceVim#mapping#space#langSPC('nmap', ['l','s', 'i'], 'call SpaceVim#plugins#repl#start("teal")', 'start REPL process', 1)
+  call SpaceVim#mapping#space#langSPC('nmap', ['l','s', 'l'], 'call SpaceVim#plugins#repl#send("line")', 'send line and keep code buffer focused', 1)
+  call SpaceVim#mapping#space#langSPC('nmap', ['l','s', 'b'], 'call SpaceVim#plugins#repl#send("buffer")', 'send buffer and keep code buffer focused', 1)
+  call SpaceVim#mapping#space#langSPC('nmap', ['l','s', 's'], 'call SpaceVim#plugins#repl#send("selection")', 'send selection and keep code buffer focused', 1)
 endfunction
 
 function! SpaceVim#layers#lang#teal#health() abort

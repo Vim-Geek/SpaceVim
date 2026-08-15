@@ -1051,7 +1051,7 @@ let g:spacevim_colorscheme_default     = 'desert'
 ""
 " The default file manager of SpaceVim. Default is 'nerdtree'.
 " you can also use defx or vimfiler
-let g:spacevim_filemanager             = 'nerdtree'
+let g:spacevim_filemanager             = 'nvim-tree'
 ""
 " @section filetree_direction, options-filetree_direction
 " @parentsection options
@@ -1065,7 +1065,7 @@ let g:spacevim_filemanager             = 'nerdtree'
 " 'left'.
 "
 " NOTE: if it is 'left', the tagbar will be move to right.
-let g:spacevim_filetree_direction             = 'right'
+let g:spacevim_filetree_direction             = 'left'
 
 let g:spacevim_sidebar_direction        = ''
 ""

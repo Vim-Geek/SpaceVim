@@ -11,7 +11,6 @@ let s:TIME = SpaceVim#api#import('time')
 let s:WIN = SpaceVim#api#import('vim#window')
 
 let s:file = expand('<sfile>:~')
-let s:funcbeginline =  expand('<slnum>') + 1
 function! SpaceVim#mapping#space#init() abort
   call SpaceVim#logger#debug('init SPC key bindings')
   if s:has_map_to_spc()
@@ -27,330 +26,80 @@ function! SpaceVim#mapping#space#init() abort
   endif
   " Windows
   for i in range(1, 9)
-    exe "call SpaceVim#mapping#space#def('nnoremap', ["
-          \ . i . "], 'call SpaceVim#layers#core#statusline#jump("
-          \ . i . ")', 'window-" . i . "', 1)"
+    exe "call SpaceVim#mapping#space#def('nnoremap', [" . i . "], 'call SpaceVim#layers#core#statusline#jump(" . i . ")', ' window-" . i . "', 1)"
   endfor
-  let g:_spacevim_mappings_space.w['<Tab>'] = ['wincmd w', 'alternate-window']
+  let g:_spacevim_mappings_space.w['<Tab>'] = ['wincmd w', ' alternate window']
   nnoremap <silent> [SPC]w<tab> :wincmd w<cr>
   call SpaceVim#mapping#menu('alternate-window', '[SPC]w<Tab>', 'wincmd w')
-  call SpaceVim#mapping#space#def('nnoremap', ['w', '+'],
-        \ 'call call('
-        \ . string(function('s:windows_layout_toggle'))
-        \ . ', [])', 'windows-layout-toggle', 1)
-  let s:lnum = expand('<slnum>') + s:funcbeginline
-  call SpaceVim#mapping#space#def('nnoremap', ['w', '.'], 'call call('
-        \ . string(s:_function('s:windows_transient_state')) . ', [])',
-        \ ['buffer-transient-state',
-        \ [
-        \ '[SPC w .] is to open the buffer transient state',
-        \ '',
-        \ 'Definition: ' . s:file . ':' . s:lnum,
-        \ ]
-        \ ]
-        \ , 1)
-  let s:lnum = expand('<slnum>') + s:funcbeginline
+  call SpaceVim#mapping#space#def('nnoremap', ['w', '+'], 'call call(' . string(function('s:windows_layout_toggle')) . ', [])', 
+        \ [' windows layout toggle', [ '[SPC w +] is to change windows layout', '', 'Definition: ' . s:file . ':' . (expand('<sflnum>') - 1), ] ] , 1)
+  call SpaceVim#mapping#space#def('nnoremap', ['w', '.'], 'call call(' . string(s:_function('s:windows_transient_state')) . ', [])',
+        \ [' buffer-transient-state', [ '[SPC w .] is to open the buffer transient state', '', 'Definition: ' . s:file . ':' . (expand('<sflnum>') - 1), ] ] , 1)
+
   call SpaceVim#mapping#space#def('nnoremap', ['w', 'd'], 'close',
-        \ ['close-current-windows',
-        \ [
-        \ '[SPC w d] is to close current windows',
-        \ '',
-        \ 'Definition: ' . s:file . ':' . s:lnum,
-        \ ]
-        \ ]
-        \ , 1)
-  let s:lnum = expand('<slnum>') + s:funcbeginline
-  call SpaceVim#mapping#space#def('nnoremap', ['w', 'f'], 'setlocal scrollbind!',
-        \ ['toggle-follow-mode',
-        \ [
-        \ '[SPC w f] is to toggle follow mode',
-        \ '',
-        \ 'Definition: ' . s:file . ':' . s:lnum,
-        \ ]
-        \ ]
-        \ , 1)
-  let s:lnum = expand('<slnum>') + s:funcbeginline
-  call SpaceVim#mapping#space#def('nnoremap', ['w', 'D'], 'ChooseWin | close | wincmd w',
-        \ ['delete-window-(other-windows)',
-        \ [
-        \ '[SPC w D] is to select a windows to close',
-        \ '',
-        \ 'Definition: ' . s:file . ':' . s:lnum,
-        \ ]
-        \ ]
-        \ , 1)
-  let s:lnum = expand('<slnum>') + s:funcbeginline
-  call SpaceVim#mapping#space#def('nnoremap', ['w', 'F'], 'tabnew',
-        \ ['create-new-tab',
-        \ [
-        \ '[SPC w F] is to create new tab',
-        \ '',
-        \ 'Definition: ' . s:file . ':' . s:lnum,
-        \ ]
-        \ ]
-        \ , 1)
-  "  let s:lnum = expand('<slnum>') + s:funcbeginline
-  "  call SpaceVim#mapping#space#def('nnoremap', ['w', 'F'], 'call call('
-  "        \ . string(function('s:create_new_named_tab'))
-  "        \ . ', [])',
-  "        \ ['create-new-named-tab',
-  "        \ [
-  "        \ '[SPC w F] is to create new named tab',
-  "        \ '',
-  "        \ 'Definition: ' . s:file . ':' . s:lnum,
-  "        \ ]
-  "        \ ]
-  "        \ , 1)
-  let s:lnum = expand('<slnum>') + s:funcbeginline
+        \ ['󰱞 close current windows', [ '[SPC w d] is to close current windows', '', 'Definition: ' . s:file . ':' . (expand('<sflnum>') - 1), ] ] , 1)
+  call SpaceVim#mapping#space#def('nnoremap', ['w', 'F'], 'setlocal scrollbind!',
+        \ ['toggle follow mode', [ '[SPC w F] is to toggle follow mode', '', 'Definition: ' . s:file . ':' . (expand('<sflnum>') - 1), ] ] , 1)
+  call SpaceVim#mapping#space#def('nnoremap', ['w', 'D'], 'ChooseWinClose',
+        \ [' delete-window-(other-windows)', [ '[SPC w D] is to select a windows to close', '', 'Definition: ' . s:file . ':' . (expand('<sflnum>') - 1), ] ] , 1)
+  call SpaceVim#mapping#space#def('nnoremap', ['w', 't'], 'tabnew',
+        \ ['󰝜 create-new-tab', [ '[SPC w t] is to create new tab', '', 'Definition: ' . s:file . ':' . (expand('<sflnum>') - 1), ] ] , 1)
+   call SpaceVim#mapping#space#def('nnoremap', ['w', 'T'], 'call call(' . string(function('s:create_new_named_tab')) . ', [])',
+        \ ['󰝜 create-new-named-tab', [ '[SPC w T] is to create new named tab', '', 'Definition: ' . s:file . ':' . (expand('<sflnum>') - 1), ] ] , 1)
   call SpaceVim#mapping#space#def('nnoremap', ['w', 'h'], 'wincmd h',
-        \ ['window-left',
-        \ [
-        \ '[SPC w h] is to jump to the left window',
-        \ '',
-        \ 'Definition: ' . s:file . ':' . s:lnum,
-        \ ]
-        \ ]
-        \ , 1)
-  let s:lnum = expand('<slnum>') + s:funcbeginline
+        \ [' window-left', [ '[SPC w h] is to jump to the left window', '', 'Definition: ' . s:file . ':' . (expand('<sflnum>') - 1), ] ] , 1)
   call SpaceVim#mapping#space#def('nnoremap', ['w', 'j'], 'wincmd j',
-        \ ['window-down',
-        \ [
-        \ '[SPC w j] is to jump to the window below current windows',
-        \ '',
-        \ 'Definition: ' . s:file . ':' . s:lnum,
-        \ ]
-        \ ]
-        \ , 1)
-  let s:lnum = expand('<slnum>') + s:funcbeginline
+        \ [' window-down', [ '[SPC w j] is to jump to the window below current windows', '', 'Definition: ' . s:file . ':' . (expand('<sflnum>') - 1), ] ] , 1)
   call SpaceVim#mapping#space#def('nnoremap', ['w', 'x'], 'wincmd x',
-        \ ['window-switch-placement',
-        \ [
-        \ '[SPC w x] is to jump to exchange current window with next one.',
-        \ '',
-        \ 'Definition: ' . s:file . ':' . s:lnum,
-        \ ]
-        \ ]
-        \ , 1)
-  let s:lnum = expand('<slnum>') + s:funcbeginline
+        \ [' window-switch-placement', [ '[SPC w x] is to jump to exchange current window with next one.', '', 'Definition: ' . s:file . ':' . (expand('<sflnum>') - 1), ] ] , 1)
   call SpaceVim#mapping#space#def('nnoremap', ['w', 'k'], 'wincmd k',
-        \ ['window-up',
-        \ [
-        \ '[SPC w k] is to jump to the window above current windows',
-        \ '',
-        \ 'Definition: ' . s:file . ':' . s:lnum,
-        \ ]
-        \ ]
-        \ , 1)
-  let s:lnum = expand('<slnum>') + s:funcbeginline
+        \ [' window-up', [ '[SPC w k] is to jump to the window above current windows', '', 'Definition: ' . s:file . ':' . (expand('<sflnum>') - 1), ] ] , 1)
   call SpaceVim#mapping#space#def('nnoremap', ['w', 'l'], 'wincmd l',
-        \ ['window-right',
-        \ [
-        \ '[SPC w l] is to jump to the right window',
-        \ '',
-        \ 'Definition: ' . s:file . ':' . s:lnum,
-        \ ]
-        \ ]
-        \ , 1)
-  let s:lnum = expand('<slnum>') + s:funcbeginline
+        \ [' window-right', [ '[SPC w l] is to jump to the right window', '', 'Definition: ' . s:file . ':' . (expand('<sflnum>') - 1), ] ] , 1)
   call SpaceVim#mapping#space#def('nnoremap', ['w', 'H'], 'wincmd H',
-        \ ['window-far-left',
-        \ [
-        \ '[SPC w H] is to jump to the far left window',
-        \ '',
-        \ 'Definition: ' . s:file . ':' . s:lnum,
-        \ ]
-        \ ]
-        \ , 1)
-  let s:lnum = expand('<slnum>') + s:funcbeginline
+        \ [' window-far-left', [ '[SPC w H] is to jump to the far left window', '', 'Definition: ' . s:file . ':' . (expand('<sflnum>') - 1), ] ] , 1)
   call SpaceVim#mapping#space#def('nnoremap', ['w', 'J'], 'wincmd J',
-        \ ['window-far-down',
-        \ [
-        \ '[SPC w J] is to jump to the far down window',
-        \ '',
-        \ 'Definition: ' . s:file . ':' . s:lnum,
-        \ ]
-        \ ]
-        \ , 1)
-  let s:lnum = expand('<slnum>') + s:funcbeginline
+        \ [' window-far-down', [ '[SPC w J] is to jump to the far down window', '', 'Definition: ' . s:file . ':' . (expand('<sflnum>') - 1), ] ] , 1)
   call SpaceVim#mapping#space#def('nnoremap', ['w', 'K'], 'wincmd K',
-        \ ['window-far-up',
-        \ [
-        \ '[SPC w K] is to jump to the far up window',
-        \ '',
-        \ 'Definition: ' . s:file . ':' . s:lnum,
-        \ ]
-        \ ]
-        \ , 1)
-  let s:lnum = expand('<slnum>') + s:funcbeginline
+        \ [' window-far-up', [ '[SPC w K] is to jump to the far up window', '', 'Definition: ' . s:file . ':' . (expand('<sflnum>') - 1), ] ] , 1)
   call SpaceVim#mapping#space#def('nnoremap', ['w', 'L'], 'wincmd L',
-        \ ['window-far-right',
-        \ [
-        \ '[SPC w L] is to jump to the far right window',
-        \ '',
-        \ 'Definition: ' . s:file . ':' . s:lnum,
-        \ ]
-        \ ]
-        \ , 1)
-  let s:lnum = expand('<slnum>') + s:funcbeginline
-  call SpaceVim#mapping#space#def('nnoremap', ['w', 'm'], 'call call('
-        \ . string(function('s:maximize_minimize_win'))
-        \ . ', [])',
-        \ ['maximize/minimize window',
-        \ [
-        \ '[SPC w m] is to maximize/minimize window',
-        \ '',
-        \ 'Definition: ' . s:file . ':' . s:lnum,
-        \ ]
-        \ ]
-        \ , 1)
-  let s:lnum = expand('<slnum>') + s:funcbeginline
-  call SpaceVim#mapping#space#def('nnoremap', ['w', 'M'],
-        \ "execute eval(\"winnr('$')<=2 ? 'wincmd x' : 'ChooseWinSwap'\")",
-        \ ['swap window',
-        \ [
-        \ '[SPC w M] is to swap window',
-        \ '',
-        \ 'Definition: ' . s:file . ':' . s:lnum,
-        \ ]
-        \ ]
-        \ , 1)
-  let s:lnum = expand('<slnum>') + s:funcbeginline
+        \ [' window-far-right', [ '[SPC w L] is to jump to the far right window', '', 'Definition: ' . s:file . ':' . (expand('<sflnum>') - 1), ] ] , 1)
+  call SpaceVim#mapping#space#def('nnoremap', ['w', 'm'], 'call call(' . string(function('s:maximize_minimize_win')) . ', [])',
+        \ [' maximize/minimize window', [ '[SPC w m] is to maximize/minimize window', '', 'Definition: ' . s:file . ':' . (expand('<sflnum>') - 1), ] ] , 1)
+  call SpaceVim#mapping#space#def('nnoremap', ['w', 'M'], "execute eval(\"winnr('$')<=2 ? 'wincmd x' : 'ChooseWinSwap'\")",
+        \ [' swap window', [ '[SPC w M] is to swap window', '', 'Definition: ' . s:file . ':' . (expand('<sflnum>') - 1), ] ] , 1)
   call SpaceVim#mapping#space#def('nnoremap', ['w', 'o'], 'tabnext',
-        \ ['other-tabs',
-        \ [
-        \ '[SPC w o] is to switch to next tabs',
-        \ '',
-        \ 'Definition: ' . s:file . ':' . s:lnum,
-        \ ]
-        \ ]
-        \ , 1)
-  let s:lnum = expand('<slnum>') + s:funcbeginline
-  call SpaceVim#mapping#space#def('nnoremap', ['w', '/'], 'belowright vsplit | wincmd w',
-        \ ['split-windows-right',
-        \ [
-        \ '[SPC w /] is to split windows on the right',
-        \ '',
-        \ 'Definition: ' . s:file . ':' . s:lnum,
-        \ ]
-        \ ]
-        \ , 1)
-  let s:lnum = expand('<slnum>') + s:funcbeginline
-  call SpaceVim#mapping#space#def('nnoremap', ['w', 'v'], 'belowright vsplit | wincmd w',
-        \ ['split-windows-right',
-        \ [
-        \ '[SPC w v] is to split windows on the right',
-        \ '',
-        \ 'Definition: ' . s:file . ':' . s:lnum,
-        \ ]
-        \ ]
-        \ , 1)
-  let s:lnum = expand('<slnum>') + s:funcbeginline
-  call SpaceVim#mapping#space#def('nnoremap', ['w', '-'], 'bel split | wincmd w',
-        \ ['split-windows-below',
-        \ [
-        \ '[SPC w -] is to split windows below',
-        \ '',
-        \ 'Definition: ' . s:file . ':' . s:lnum,
-        \ ]
-        \ ]
-        \ , 1)
-  let s:lnum = expand('<slnum>') + s:funcbeginline
-  call SpaceVim#mapping#space#def('nnoremap', ['w', 's'], 'bel split | wincmd w',
-        \ ['split-windows-below',
-        \ [
-        \ '[SPC w s] is to split windows below',
-        \ '',
-        \ 'Definition: ' . s:file . ':' . s:lnum,
-        \ ]
-        \ ]
-        \ , 1)
-  let s:lnum = expand('<slnum>') + s:funcbeginline
+        \ ['󰓩 other-tabs', [ '[SPC w o] is to switch to next tabs', '', 'Definition: ' . s:file . ':' . (expand('<sflnum>') - 1), ] ] , 1)
+  call SpaceVim#mapping#space#def('nnoremap', ['w', '/'], 'belowright vsplit | wincmd p',
+        \ [' split-windows-right', [ '[SPC w /] is to split windows on the right', '', 'Definition: ' . s:file . ':' . (expand('<sflnum>') - 1), ] ] , 1)
+  call SpaceVim#mapping#space#def('nnoremap', ['w', 'v'], 'belowright vsplit | wincmd p',
+        \ [' split-windows-right', [ '[SPC w v] is to split windows on the right', '', 'Definition: ' . s:file . ':' . (expand('<sflnum>') - 1), ] ] , 1)
+  call SpaceVim#mapping#space#def('nnoremap', ['w', '-'], 'bel split | wincmd p',
+        \ [' split-windows-below', [ '[SPC w -] is to split windows below', '', 'Definition: ' . s:file . ':' . (expand('<sflnum>') - 1), ] ] , 1)
+  call SpaceVim#mapping#space#def('nnoremap', ['w', 's'], 'bel split | wincmd p',
+        \ [' split-windows-below', [ '[SPC w s] is to split windows below', '', 'Definition: ' . s:file . ':' . (expand('<sflnum>') - 1), ] ] , 1)
   call SpaceVim#mapping#space#def('nnoremap', ['w', 'S'], 'bel split',
-        \ ['split-focus-windows-below',
-        \ [
-        \ '[SPC w S] is to split windows below and focus on new windows',
-        \ '',
-        \ 'Definition: ' . s:file . ':' . s:lnum,
-        \ ]
-        \ ]
-        \ , 1)
-  let s:lnum = expand('<slnum>') + s:funcbeginline
-  call SpaceVim#mapping#space#def('nnoremap', ['w', '2'], 'silent only | vs | wincmd w',
-        \ ['layout-double-columns',
-        \ [
-        \ '[SPC w 2] is to change current windows layout to double columns',
-        \ '',
-        \ 'Definition: ' . s:file . ':' . s:lnum,
-        \ ]
-        \ ]
-        \ , 1)
-  let s:lnum = expand('<slnum>') + s:funcbeginline
+        \ [' split-focus-windows-below', [ '[SPC w S] is to split windows below and focus on new windows', '', 'Definition: ' . s:file . ':' . (expand('<sflnum>') - 1), ] ] , 1)
+  call SpaceVim#mapping#space#def('nnoremap', ['w', '2'], 'silent only | vs | wincmd p',
+        \ ['layout-double-columns', [ '[SPC w 2] is to change current windows layout to double columns', '', 'Definition: ' . s:file . ':' . (expand('<sflnum>') - 1), ] ] , 1)
   call SpaceVim#mapping#space#def('nnoremap', ['w', '3'], 'silent only | vs | vs | wincmd H',
-        \ ['layout-three-columns',
-        \ [
-        \ '[SPC w 3] is to change current windows layout to three columns',
-        \ '',
-        \ 'Definition: ' . s:file . ':' . s:lnum,
-        \ ]
-        \ ]
-        \ , 1)
-  let s:lnum = expand('<slnum>') + s:funcbeginline
-  call SpaceVim#mapping#space#def('nnoremap', ['w', 'V'],
-        \ 'bel vs',
-        \ ['split-window-right-focus',
-        \ [
-        \ '[SPC w V] is to split window on the right',
-        \ '',
-        \ 'Definition: ' . s:file . ':' . s:lnum,
-        \ ]
-        \ ]
-        \ , 1)
-  let s:lnum = expand('<slnum>') + s:funcbeginline
-  call SpaceVim#mapping#space#def('nnoremap', ['w', '='],
-        \ 'wincmd =',
-        \ ['balance-windows',
-        \ [
-        \ '[SPC w =] is to balance all the windows in current tab',
-        \ '',
-        \ 'Definition: ' . s:file . ':' . s:lnum,
-        \ ]
-        \ ], 1)
-  call SpaceVim#mapping#space#def('nnoremap', ['w', 'w'],
-        \ 'wincmd w', 'cycle and focus between windows', 1)
+        \ ['layout-three-columns', [ '[SPC w 3] is to change current windows layout to three columns', '', 'Definition: ' . s:file . ':' . (expand('<sflnum>') - 1), ] ] , 1)
+  call SpaceVim#mapping#space#def('nnoremap', ['w', 'V'], 'bel vs',
+        \ ['split-window-right-focus', [ '[SPC w V] is to split window on the right', '', 'Definition: ' . s:file . ':' . (expand('<sflnum>') - 1), ] ] , 1)
+  call SpaceVim#mapping#space#def('nnoremap', ['w', '='], 'wincmd =', 
+        \ ['balance-windows', [ '[SPC w =] is to balance all the windows in current tab', '', 'Definition: ' . s:file . ':' . (expand('<sflnum>') - 1), ] ], 1)
+  call SpaceVim#mapping#space#def('nnoremap', ['w', 'w'], 'wincmd w', 
+        \ 'cycle and focus between windows', 1)
   call SpaceVim#mapping#space#def('nnoremap', ['w', 'W'],
         \ 'ChooseWin', 'select window', 1)
   call SpaceVim#mapping#space#def('nnoremap', ['w', 'u'], 'call SpaceVim#plugins#windowsmanager#UndoQuitWin()', 'undo quieted window', 1)
   call SpaceVim#mapping#space#def('nnoremap', ['w', 'U'], 'call SpaceVim#plugins#windowsmanager#RedoQuitWin()', 'redo quieted window', 1)
-  let s:lnum = expand('<slnum>') + s:funcbeginline
-  call SpaceVim#mapping#space#def('nnoremap', ['b', 'n'], 'call call('
-        \ . string(function('s:next_buffer'))
-        \ . ', [])', ['next-buffer',
-        \ [
-        \ '[SPC b n] is running :bnext, jump to next buffer',
-        \ 'which is a vim build in command',
-        \ 'It is bound to SPC b n, ] b,',
-        \ '',
-        \ 'Definition: ' . s:file . ':' . s:lnum,
-        \ ]
-        \ ]
-        \ , 1)
-  call SpaceVim#mapping#space#def('nnoremap', ['b', 's'], 
-        \ 'call call('
-        \ . string(function('s:switch_scratch_buffer'))
-        \ . ', [])', 'switch-to-scratch-buffer', 1)
-  let s:lnum = expand('<slnum>') + 3
-  call SpaceVim#mapping#space#def('nnoremap', ['b', 'p'], 'call call('
-        \ . string(function('s:previous_buffer'))
-        \ . ', [])', ['previous-buffer',
-        \ [
-        \ 'SPC b p is running :bp, jump to previous buffer',
-        \ 'which is a vim build in command',
-        \ 'It is bound to SPC b p, [ b,',
-        \ '',
-        \ 'Definition: ' . s:file . ':' . s:lnum,
-        \ ]
-        \ ]
-        \ , 1)
+  call SpaceVim#mapping#space#def('nnoremap', ['b', 'n'], 'call call(' . string(function('s:next_buffer')) . ', [])', 
+        \ ['next-buffer', [ '[SPC b n] is running :bnext, jump to next buffer', 'which is a vim build in command', 'It is bound to SPC b n, ] b,', '', 'Definition: ' . s:file . ':' . (expand('<sflnum>') - 1), ] ] , 1)
+  call SpaceVim#mapping#space#def('nnoremap', ['b', 's'], 'call call(' . string(function('s:switch_scratch_buffer')) . ', [])', 
+        \ 'switch-to-scratch-buffer', 1)
+  call SpaceVim#mapping#space#def('nnoremap', ['b', 'p'], 'call call(' . string(function('s:previous_buffer')) . ', [])', 
+        \ ['previous-buffer', [ 'SPC b p is running :bp, jump to previous buffer', 'which is a vim build in command', 'It is bound to SPC b p, [ b,', '', 'Definition: ' . s:file . ':' . (expand('<sflnum>') - 1), ] ] , 1)
 
   if g:spacevim_relativenumber
     nnoremap <silent> [SPC]tn  :<C-u>setlocal nonumber! norelativenumber!<CR>
@@ -364,7 +113,6 @@ function! SpaceVim#mapping#space#init() abort
   call extend(g:_spacevim_mappings_prefixs['[SPC]'], get(g:, '_spacevim_mappings_space', {}))
 
   " Searching in current buffer
-  let s:lnum = expand('<slnum>') + s:funcbeginline
   call SpaceVim#mapping#space#def('nnoremap', ['s', 's'],
         \ 'call SpaceVim#plugins#flygrep#open('
         \ . '{"input" : input("grep pattern:"), "files": bufname("%")}'
@@ -374,12 +122,11 @@ function! SpaceVim#mapping#space#init() abort
         \ 'SPC s s will search text in current buffer, an input promot will be opened.',
         \ 'The default searching tool is based on search_tools option',
         \ '',
-        \ 'Definition: ' . s:file . ':' . s:lnum,
+        \ 'Definition: ' . s:file . ':' . (expand('<sflnum>') - 1),
         \ ]
         \ ]
         \ , 1)
 
-  let s:lnum = expand('<slnum>') + s:funcbeginline
   call SpaceVim#mapping#space#def('nnoremap', ['s', 'S'],
         \ 'call SpaceVim#plugins#flygrep#open('
         \ . '{"input" : expand("<cword>"), "files": bufname("%")}'
@@ -389,12 +136,11 @@ function! SpaceVim#mapping#space#init() abort
         \ 'SPC s S will search the word under cursor within current buffer, an input promot will be opened.',
         \ 'The default searching tool is based on search_tools option',
         \ '',
-        \ 'Definition: ' . s:file . ':' . s:lnum,
+        \ 'Definition: ' . s:file . ':' . (expand('<sflnum>') - 1),
         \ ]
         \ ]
         \ , 1)
   " Searching in all loaded buffers
-  let s:lnum = expand('<slnum>') + s:funcbeginline
   call SpaceVim#mapping#space#def('nnoremap', ['s', 'b'],
         \ 'call SpaceVim#plugins#flygrep#open('
         \ . '{"input" : input("grep pattern:"), "files": "@buffers"}'
@@ -404,12 +150,11 @@ function! SpaceVim#mapping#space#init() abort
         \ 'SPC s b will search text in all loaded buffers, an input promot will be opened.',
         \ 'The default searching tool is based on search_tools option',
         \ '',
-        \ 'Definition: ' . s:file . ':' . s:lnum,
+        \ 'Definition: ' . s:file . ':' . (expand('<sflnum>') - 1),
         \ ]
         \ ]
         \ , 1)
 
-  let s:lnum = expand('<slnum>') + s:funcbeginline
   call SpaceVim#mapping#space#def('nnoremap', ['s', 'B'],
         \ 'call SpaceVim#plugins#flygrep#open('
         \ . '{"input" : expand("<cword>"), "files": "@buffers"}'
@@ -419,12 +164,11 @@ function! SpaceVim#mapping#space#init() abort
         \ 'SPC s B will search cursor word in all loaded buffers, an input promot will be opened.',
         \ 'The default searching tool is based on search_tools option',
         \ '',
-        \ 'Definition: ' . s:file . ':' . s:lnum,
+        \ 'Definition: ' . s:file . ':' . (expand('<sflnum>') - 1),
         \ ]
         \ ]
         \ , 1)
   " Searching in buffer directory
-  let s:lnum = expand('<slnum>') + s:funcbeginline
   call SpaceVim#mapping#space#def('nnoremap', ['s', 'd'],
         \ 'call SpaceVim#plugins#flygrep#open('
         \ . '{"input" : input("grep pattern:"), "dir": fnamemodify(expand("%"), ":p:h")}'
@@ -434,11 +178,10 @@ function! SpaceVim#mapping#space#init() abort
         \ 'SPC s d will search text in buffer directory, an input promot will be opened.',
         \ 'The default searching tool is based on search_tools option',
         \ '',
-        \ 'Definition: ' . s:file . ':' . s:lnum,
+        \ 'Definition: ' . s:file . ':' . (expand('<sflnum>') - 1),
         \ ]
         \ ]
         \ , 1)
-  let s:lnum = expand('<slnum>') + s:funcbeginline
   call SpaceVim#mapping#space#def('nnoremap', ['s', 'D'],
         \ 'call SpaceVim#plugins#flygrep#open('
         \ . '{"input" : expand("<cword>"), "dir": fnamemodify(expand("%"), ":p:h")}'
@@ -448,12 +191,11 @@ function! SpaceVim#mapping#space#init() abort
         \ 'SPC s d will search cursor word in buffer directory, an input promot will be opened.',
         \ 'The default searching tool is based on search_tools option',
         \ '',
-        \ 'Definition: ' . s:file . ':' . s:lnum,
+        \ 'Definition: ' . s:file . ':' . (expand('<sflnum>') - 1),
         \ ]
         \ ]
         \ , 1)
   " Searching in files in an arbitrary directory
-  let s:lnum = expand('<slnum>') + s:funcbeginline
   call SpaceVim#mapping#space#def('nnoremap', ['s', 'f'],
         \ 'call SpaceVim#plugins#flygrep#open('
         \ . '{"input" : input("grep pattern:"), "dir": input("arbitrary dir:", "", "dir")}'
@@ -463,11 +205,10 @@ function! SpaceVim#mapping#space#init() abort
         \ 'SPC s f will search text in arbitrary directory, an input promot will be opened.',
         \ 'The default searching tool is based on search_tools option',
         \ '',
-        \ 'Definition: ' . s:file . ':' . s:lnum,
+        \ 'Definition: ' . s:file . ':' . (expand('<sflnum>') - 1),
         \ ]
         \ ]
         \ , 1)
-  let s:lnum = expand('<slnum>') + s:funcbeginline
   call SpaceVim#mapping#space#def('nnoremap', ['s', 'F'],
         \ 'call SpaceVim#plugins#flygrep#open('
         \ . '{"input" : expand("<cword>"), "dir": input("arbitrary dir:", "", "dir")}'
@@ -477,7 +218,7 @@ function! SpaceVim#mapping#space#init() abort
         \ 'SPC s F will search cursor world in arbitrary directory, an input promot will be opened.',
         \ 'The default searching tool is based on search_tools option',
         \ '',
-        \ 'Definition: ' . s:file . ':' . s:lnum,
+        \ 'Definition: ' . s:file . ':' . (expand('<sflnum>') - 1),
         \ ]
         \ ]
         \ , 1)
@@ -655,36 +396,12 @@ function! SpaceVim#mapping#space#init() abort
         \ 'clear-search-results', 1)
 
   " Tab key bindings:
-  let s:lnum = expand('<slnum>') + s:funcbeginline
   call SpaceVim#mapping#space#def('nnoremap', ['F', 'D'], 'tabonly',
-        \ ['close-other-tabs',
-        \ [
-        \ 'SPC F D is to close all of other tabs',
-        \ '',
-        \ 'Definition: ' . s:file . ':' . s:lnum,
-        \ ]
-        \ ],
-        \ 1)
-  let s:lnum = expand('<slnum>') + s:funcbeginline
+        \ ['󰭌 close-other-tabs', [ 'SPC F D is to close all of other tabs', '', 'Definition: ' . s:file . ':' . (expand('<sflnum>') - 1), ] ], 1)
   call SpaceVim#mapping#space#def('nnoremap', ['F', 'n'], 'tabnew',
-        \ ['create-new-tab',
-        \ [
-        \ 'SPC F D is to create a new tab',
-        \ '',
-        \ 'Definition: ' . s:file . ':' . s:lnum,
-        \ ]
-        \ ],
-        \ 1)
-  let s:lnum = expand('<slnum>') + s:funcbeginline
+        \ ['󰝜 create-new-tab', [ 'SPC F D is to create a new tab', '', 'Definition: ' . s:file . ':' . (expand('<sflnum>') - 1), ] ], 1)
   call SpaceVim#mapping#space#def('nnoremap', ['F', 'd'], 'tabclose',
-        \ ['close-current-tab',
-        \ [
-        \ 'SPC F D is to close current tab',
-        \ '',
-        \ 'Definition: ' . s:file . ':' . s:lnum,
-        \ ]
-        \ ],
-        \ 1)
+        \ ['󰭌 close-current-tab', [ 'SPC F D is to close current tab', '', 'Definition: ' . s:file . ':' . (expand('<sflnum>') - 1), ] ], 1)
 
   "Symbol
   if has('nvim-0.7.0')
@@ -707,14 +424,13 @@ function! SpaceVim#mapping#space#init() abort
   call SpaceVim#mapping#space#def('nnoremap', ['h', 'd', 'k'],
         \ 'call SpaceVim#plugins#help#describe_key()',
         \ 'describe-key-bindings', 1)
-  let s:lnum = expand('<slnum>') + 3
   call SpaceVim#mapping#space#def('nnoremap', ['h', 'd', 't'], 'call call('
         \ . string(function('s:describe_current_time'))
         \ . ', [])', ['describe-current-time',
         \ [
         \ 'SPC h d t is to display current time.',
         \ '',
-        \ 'Definition: ' . s:file . ':' . s:lnum,
+        \ 'Definition: ' . s:file . ':' . (expand('<sflnum>') - 1),
         \ ]
         \ ]
         \ , 1)

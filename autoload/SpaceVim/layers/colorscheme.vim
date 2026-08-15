@@ -49,8 +49,6 @@ let s:JSON = SpaceVim#api#import('data#json')
 
 function! SpaceVim#layers#colorscheme#plugins() abort
 
-
-        " \ ['icymind/NeoSolarized', { 'merged' : 0 }],
   let plugins = [
         \ ['Gabirel/molokai', { 'merged' : 0 }],
         \ ['joshdick/onedark.vim', { 'merged' : 0 }],

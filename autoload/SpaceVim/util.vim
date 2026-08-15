@@ -8,7 +8,7 @@
 
 let s:SYSTEM = SpaceVim#api#import('system')
 let s:FILE = SpaceVim#api#import('file')
-
+let s:LOGGER = SpaceVim#api#import('logger')
 
 " @deprecated SpaceVim#util#globpath is deprecated 
 function! SpaceVim#util#globpath(path, expr) abort
@@ -29,8 +29,19 @@ function! SpaceVim#util#findFileInParent(what, where) abort
 endfunction
 
 fu! SpaceVim#util#loadConfig(file) abort
-  if filereadable(g:_spacevim_root_dir. '/config/' . a:file)
+  if filereadable(g:_spacevim_root_dir. 'config/' . a:file)
+
     execute 'source ' . g:_spacevim_root_dir  . '/config/' . a:file
+  else
+    let lua_config = 'lua/config/' . fnamemodify(a:file, ":r") . '.lua'
+    if filereadable(g:_spacevim_root_dir . lua_config) || filereadable(g:_spacevim_global_dir . lua_config)
+      execute 'lua require("config.'. fnamemodify(a:file, ":r") .'").setup()'
+    endif
+  endif
+
+  if filereadable(g:_spacevim_global_dir. 'config/' . a:file)
+    " override spacevim default config using custom config
+    execute 'source ' . g:_spacevim_global_dir  . '/config/' . a:file
   endif
 endf
 

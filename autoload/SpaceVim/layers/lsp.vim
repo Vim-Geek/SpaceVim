@@ -73,43 +73,12 @@ endfunction
 
 function! SpaceVim#layers#lsp#plugins() abort
   let plugins = []
+  call add(plugins, ['neovim/nvim-lspconfig', {'merged' : 0, 'loadconf' : 1, 'on_event' : ['BufReadPost']}])
   if has('nvim-0.9.1')
-    call add(plugins, [g:_spacevim_root_dir . 'bundle/nvim-lspconfig-latest', {'merged' : 0, 'loadconf' : 1, 'on_event' : ['BufReadPost']}])
     if g:spacevim_autocomplete_method ==# 'deoplete'
-      call add(plugins, [g:_spacevim_root_dir . 'bundle/deoplete-lsp', {'merged' : 0}])
+      call add(plugins, ['Shougo/deoplete-lsp', { 'merged' : 0 }])
     elseif g:spacevim_autocomplete_method ==# 'nvim-cmp'
-      call add(plugins, [g:_spacevim_root_dir . 'bundle/cmp-nvim-lsp', {
-            \ 'merged' : 0,
-            \ }])
-    endif
-  elseif has('nvim-0.8.0')
-    call add(plugins, [g:_spacevim_root_dir . 'bundle/nvim-lspconfig-0.1.4', {'merged' : 0, 'loadconf' : 1}])
-    if g:spacevim_autocomplete_method ==# 'deoplete'
-      call add(plugins, [g:_spacevim_root_dir . 'bundle/deoplete-lsp', {'merged' : 0}])
-    elseif g:spacevim_autocomplete_method ==# 'nvim-cmp'
-      call add(plugins, [g:_spacevim_root_dir . 'bundle/cmp-nvim-lsp', {
-            \ 'merged' : 0,
-            \ }])
-    endif
-  elseif has('nvim-0.7.0')
-    call add(plugins, [g:_spacevim_root_dir . 'bundle/nvim-lspconfig-0.1.3', {'merged' : 0, 'loadconf' : 1}])
-    if g:spacevim_autocomplete_method ==# 'deoplete'
-      call add(plugins, [g:_spacevim_root_dir . 'bundle/deoplete-lsp', {'merged' : 0}])
-    elseif g:spacevim_autocomplete_method ==# 'nvim-cmp'
-      call add(plugins, [g:_spacevim_root_dir . 'bundle/cmp-nvim-lsp', {
-            \ 'merged' : 0,
-            \ }])
-    endif
-    " this is the laste commit support nvim-0.5.0
-    " https://github.com/neovim/nvim-lspconfig/tree/4569e14e59bed1d18a91db76fe3261628f60e3f0
-  elseif has('nvim-0.5.0')
-    call add(plugins, [g:_spacevim_root_dir . 'bundle/nvim-lspconfig', {'merged' : 0, 'loadconf' : 1}])
-    if g:spacevim_autocomplete_method ==# 'deoplete'
-      call add(plugins, [g:_spacevim_root_dir . 'bundle/deoplete-lsp', {'merged' : 0}])
-    elseif g:spacevim_autocomplete_method ==# 'nvim-cmp'
-      call add(plugins, [g:_spacevim_root_dir . 'bundle/cmp-nvim-lsp', {
-            \ 'merged' : 0,
-            \ }])
+      call add(plugins, ['hrsh7th/cmp-nvim-lsp', { 'merged' : 0 }])
     endif
   elseif SpaceVim#layers#isLoaded('autocomplete') && get(g:, 'spacevim_autocomplete_method') ==# 'coc'
     " nop
@@ -117,8 +86,7 @@ function! SpaceVim#layers#lsp#plugins() abort
     call add(plugins, ['bfredl/nvim-lspmirror', {'merged' : 0}])
     call add(plugins, ['bfredl/nvim-lspext', {'merged' : 0}])
   elseif has('nvim')
-    call add(plugins, ['autozimu/LanguageClient-neovim',
-          \ { 'merged': 0, 'if': has('python3'), 'build' : 'bash install.sh' }])
+    call add(plugins, ['autozimu/LanguageClient-neovim', {'merged': 0, 'if': has('python3'), 'build' : 'bash install.sh'}])
   else
     call add(plugins, ['prabirshrestha/async.vim', {'merged' : 0}])
     call add(plugins, ['prabirshrestha/vim-lsp', {'merged' : 0}])
@@ -138,34 +106,34 @@ function! SpaceVim#layers#lsp#config() abort
   " SpaceVim/LanguageClient-neovim {{{
   let g:LanguageClient_diagnosticsDisplay = {
         \ 1: {
-          \ 'name': 'Error',
-          \ 'texthl': 'LanguageClientError',
-          \ 'signText': g:spacevim_error_symbol,
-          \ 'signTexthl': 'LanguageClientError', 
-          \ 'virtualTexthl': 'Error',
-          \ },
-          \ 2: {
-            \ 'name': 'Warning',
-            \ 'texthl': 'LanguageClientWarning',
-            \ 'signText': g:spacevim_warning_symbol,
-            \ 'signTexthl': 'LanguageClientWarningSign',
-            \ 'virtualTexthl': 'Todo',
-            \ },
-            \ 3: {
-              \ 'name': 'Information',
-              \ 'texthl': 'LanguageClientInfo',
-              \ 'signText': g:spacevim_info_symbol,
-              \ 'signTexthl': 'LanguageClientInfoSign',
-              \ 'virtualTexthl': 'Todo',
-              \ },
-              \ 4: {
-                \ 'name': 'Hint',
-                \ 'texthl': 'LanguageClientInfo',
-                \ 'signText': g:spacevim_info_symbol,
-                \ 'signTexthl': 'LanguageClientInfoSign',
-                \ 'virtualTexthl': 'Todo',
-                \ },
-                \ }
+        \ 'name': 'Error',
+        \ 'texthl': 'LanguageClientError',
+        \ 'signText': g:spacevim_error_symbol,
+        \ 'signTexthl': 'LanguageClientError', 
+        \ 'virtualTexthl': 'Error',
+        \ },
+        \ 2: {
+        \ 'name': 'Warning',
+        \ 'texthl': 'LanguageClientWarning',
+        \ 'signText': g:spacevim_warning_symbol,
+        \ 'signTexthl': 'LanguageClientWarningSign',
+        \ 'virtualTexthl': 'Todo',
+        \ },
+        \ 3: {
+        \ 'name': 'Information',
+        \ 'texthl': 'LanguageClientInfo',
+        \ 'signText': g:spacevim_info_symbol,
+        \ 'signTexthl': 'LanguageClientInfoSign',
+        \ 'virtualTexthl': 'Todo',
+        \ },
+        \ 4: {
+        \ 'name': 'Hint',
+        \ 'texthl': 'LanguageClientInfo',
+        \ 'signText': g:spacevim_info_symbol,
+        \ 'signTexthl': 'LanguageClientInfoSign',
+        \ 'virtualTexthl': 'Todo',
+        \ },
+        \ }
 
   if g:spacevim_lint_engine ==# 'neomake'
     let g:LanguageClient_diagnosticsDisplay[1].texthl = 'NeomakeError'

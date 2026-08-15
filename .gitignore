@@ -118,3 +118,6 @@ sessions/
 tags
 # Persistent undo
 [._]*.un~
+/luarocks
+/lua_modules
+/.luarocks

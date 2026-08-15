@@ -35,7 +35,6 @@ let g:startify_list_order = [
       \ ['   These are my bookmarks:'],
       \ 'bookmarks',
       \ ]
-"let g:startify_bookmarks = [ {'c': '~/.vimrc'}, '~/.zshrc' ]
 let g:startify_update_oldfiles = 1
 let g:startify_disable_at_vimenter = 1
 let g:startify_session_autoload = 1
@@ -55,6 +54,7 @@ augroup startify_map
     autocmd FileType startify call <SID>update_logo()
   endif
   autocmd FileType startify setl nowrap
+  autocmd FileType startify setl signcolumn=no
 augroup END
 
 if !exists('g:startify_custom_header')

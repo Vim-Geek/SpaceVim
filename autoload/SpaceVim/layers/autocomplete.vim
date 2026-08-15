@@ -195,8 +195,8 @@ function! SpaceVim#layers#autocomplete#plugins() abort
         \ [g:_spacevim_root_dir . 'bundle/context_filetype.vim', { 'on_event' : 'InsertEnter'}],
         \ [g:_spacevim_root_dir . 'bundle/neoinclude.vim',       { 'on_event' : 'InsertEnter'}],
         \ [g:_spacevim_root_dir . 'bundle/neosnippet-snippets',  { 'merged' : 0}],
-        \ [g:_spacevim_root_dir . 'bundle/neopairs.vim',         { 'on_event' : 'InsertEnter'}],
         \ ]
+        " \ [g:_spacevim_root_dir . 'bundle/neopairs.vim',         { 'on_event' : 'InsertEnter'}],
   call add(plugins, [g:_spacevim_root_dir . 'bundle/deoplete-dictionary',        { 'merged' : 0}])
   if g:spacevim_autocomplete_parens
     call add(plugins, ['Raimondi/delimitMate',        { 'merged' : 0}])
@@ -224,14 +224,7 @@ function! SpaceVim#layers#autocomplete#plugins() abort
           \ 'loadconf' : 1,
           \ }])
   elseif g:spacevim_autocomplete_method ==# 'coc'
-    call add(plugins, ['neoclide/coc.nvim',  {'loadconf': 1, 'merged': 0, 'build': 'npm ci'}])
-    " if executable('yarn')
-      " call add(plugins, ['neoclide/coc.nvim',  {'loadconf': 1, 'merged': 0, 'build': 'yarn install --frozen-lockfile'}])
-    " else
-      " using https://github.com/neoclide/coc.nvim/tree/bbaa1d5d1ff3cbd9d26bb37cfda1a990494c4043
-      " the release branch push on 2022-03-30
-      " call add(plugins, [g:_spacevim_root_dir . 'bundle/coc.nvim-release',  {'loadconf': 1, 'merged': 0}])
-    " endif
+    " call add(plugins, ['neoclide/coc.nvim',  {'loadconf': 1, 'merged': 0, 'build': 'npm ci'}])
   elseif g:spacevim_autocomplete_method ==# 'deoplete'
     call add(plugins, [g:_spacevim_root_dir . 'bundle/deoplete.nvim', {
           \ 'on_event' : 'InsertEnter',
@@ -298,11 +291,6 @@ function! SpaceVim#layers#autocomplete#plugins() abort
     " both echodoc and CompleteParameter requires
     " vim patch-7.4.744
     " v:completed_item
-    call add(plugins, [g:_spacevim_root_dir . 'bundle/echodoc.vim', {
-          \ 'on_cmd' : ['EchoDocEnable', 'EchoDocDisable'],
-          \ 'on_event' : 'CompleteDone',
-          \ 'loadconf_before' : 1,
-          \ }])
     if g:spacevim_autocomplete_method !=# 'nvim-cmp'
       " this plugin use same namespace as nvim-cmp
       call add(plugins, [g:_spacevim_root_dir . 'bundle/CompleteParameter.vim',

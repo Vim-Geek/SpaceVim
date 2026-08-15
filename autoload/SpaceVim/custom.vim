@@ -369,6 +369,7 @@ endfunction
 function! s:load_glob_conf() abort
   call SpaceVim#logger#info('start loading global config >>>')
   let global_dir = s:global_dir()
+  let g:_spacevim_global_dir = global_dir
   call SpaceVim#logger#info('global_dir is: ' . global_dir)
   if filereadable(global_dir . 'init.toml')
     let g:_spacevim_global_config_path = global_dir . 'init.toml'

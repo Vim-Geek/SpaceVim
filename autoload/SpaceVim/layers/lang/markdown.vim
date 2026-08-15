@@ -59,6 +59,7 @@ let s:md_enableWcwidth = 0
 let s:md_listItemChar = '-'
 let g:vmt_list_indent_text = '  '
 let s:md_enabled_formatters = ['remark']
+
 function! SpaceVim#layers#lang#markdown#set_variable(var) abort
   let s:md_listItemIndent = get(a:var, 'listItemIndent', s:md_listItemIndent)
   let s:md_enableWcwidth = get(a:var, 'enableWcwidth', s:md_enableWcwidth)
@@ -71,11 +72,7 @@ function! SpaceVim#layers#lang#markdown#plugins() abort
   let plugins = []
   call add(plugins, [g:_spacevim_root_dir . 'bundle/vim-markdown',{ 'on_ft' : 'markdown'}])
   call add(plugins, ['joker1007/vim-markdown-quote-syntax',{ 'on_ft' : 'markdown'}])
-  call add(plugins, [g:_spacevim_root_dir . 'bundle/vim-markdown-toc', {
-        \ 'merged' : 0,
-        \ 'on_ft' : 'markdown',
-        \ 'on_cmd' :
-        \ ['GenTocGFM', 'GenTocGitLab', 'GenTocMarked', 'GenTocModeline', 'GenTocRedcarpet']}])
+  call add(plugins, ['mzlogin/vim-markdown-toc', { 'merged' : 0, 'on_ft' : 'markdown', 'on_cmd' : ['GenTocGFM', 'GenTocGitLab', 'GenTocMarked', 'GenTocModeline', 'GenTocRedcarpet']}])
   call add(plugins, ['iamcco/mathjax-support-for-mkdp',{ 'on_ft' : 'markdown'}])
   call add(plugins, ['lvht/tagbar-markdown',{'merged' : 0}])
   " check node package managers to ensure building of 2 plugins below
@@ -87,10 +84,7 @@ function! SpaceVim#layers#lang#markdown#plugins() abort
     let s:node_pkgm = ''
     call SpaceVim#logger#error('npm or yarn is required to build iamcco/markdown-preview and neoclide/vim-node-rpc')
   endif
-  call add(plugins, ['iamcco/markdown-preview.nvim',
-        \ { 'on_cmd' : 'MarkdownPreview',
-        \ 'depends': 'open-browser.vim',
-        \ 'build' : 'cd app & ' . s:node_pkgm . ' install --force' }])
+  call add(plugins, ['iamcco/markdown-preview.nvim', { 'on_cmd' : 'MarkdownPreview', 'depends': 'open-browser.vim', 'build' : 'cd app & ' . s:node_pkgm . ' install --force' }])
   if !has('nvim')
     call add(plugins, ['neoclide/vim-node-rpc',  {'merged': 0, 'build' : s:node_pkgm . ' install'}])
   endif
@@ -160,10 +154,7 @@ function! s:mappings() abort
   call SpaceVim#mapping#space#langSPC('nmap', ['l','c'], 'GenTocGFM', 'create content at cursor', 1)
   call SpaceVim#mapping#space#langSPC('nmap', ['l','C'], 'RemoveToc', 'remove content', 1)
   call SpaceVim#mapping#space#langSPC('nmap', ['l','u'], 'UpdateToc', 'update content', 1)
-  call SpaceVim#mapping#space#langSPC('nmap', ['l', 't'], 
-        \ 'call call('
-        \ . string(function('s:toggle_todo'))
-        \ . ', [])', 'toggle-checkbox', 1)
+  call SpaceVim#mapping#space#langSPC('nmap', ['l', 't'], 'call call(' . string(function('s:toggle_todo')) . ', [])', 'toggle-checkbox', 1)
 endfunction
 
 function! s:generate_remarkrc() abort

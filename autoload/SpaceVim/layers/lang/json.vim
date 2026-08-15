@@ -42,9 +42,11 @@ endif
 
 function! SpaceVim#layers#lang#json#plugins() abort
   let plugins = []
-  call add(plugins, ['elzr/vim-json',                          { 'merged' : 0}])   
+  call add(plugins, ['elzr/vim-json',                          { 'merged' : 0 }])   
+  " call add(plugins, ['gennaro-tedesco/nvim-jqx',               { 'merged' : 0, 'loadconf': 1 }])
+  call add(plugins, ['neoclide/jsonc.vim',                     { 'merged' : 0 }])   
   if s:enable_json5
-    call add(plugins, ['gutenye/json5.vim',                          { 'merged' : 0}])   
+    call add(plugins, ['gutenye/json5.vim',                    { 'merged' : 0 }])   
   endif
   return plugins
 endfunction
@@ -53,6 +55,8 @@ endfunction
 function! SpaceVim#layers#lang#json#config() abort
   let g:vim_json_syntax_conceal = s:conceal
   let g:vim_json_syntax_concealcursor = s:concealcursor
+  call SpaceVim#mapping#space#regesit_lang_mappings('json', function('s:language_specified_mappings'))
+  call SpaceVim#mapping#space#regesit_lang_mappings('yaml', function('s:language_specified_mappings'))
 endfunction
 
 function! SpaceVim#layers#lang#json#set_variable(var) abort
@@ -66,4 +70,12 @@ function! SpaceVim#layers#lang#json#health() abort
   call SpaceVim#layers#lang#json#plugins()
   call SpaceVim#layers#lang#json#config()
   return 1
+endfunction
+
+function! s:language_specified_mappings() abort
+  call SpaceVim#mapping#space#langSPC('nnoremap', ['l', 'l'], 'JqxList', ' jq list', 1)
+  call SpaceVim#mapping#space#langSPC('nnoremap', ['l', 'L'], ':JqxList ', ' jq list input', 0)
+  call SpaceVim#mapping#space#langSPC('nnoremap', ['l', 'q'], 'JqxQuery', '󱩾 jq query', 1)
+  call SpaceVim#mapping#space#langSPC('nnoremap', ['l', 'Q'], ':JqxQuery ', '󱩾 jq query input' , 0)
+  " call SpaceVim#mapping#space#langSPC('nnoremap', ['l', 'Q'], '', '󱩾 jq query', 1)
 endfunction

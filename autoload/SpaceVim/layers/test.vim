@@ -25,15 +25,13 @@
 function! SpaceVim#layers#test#plugins() abort
   let plugins = []
   call add(plugins, ['janko/vim-test', {'merged' : 0}])
-  call add(plugins, ['nvim-lua/plenary.nvim', {'merged' : 0}])
   call add(plugins, ['antoinemadec/FixCursorHold.nvim', {'merged' : 0}])
-  call add(plugins, ['nvim-treesitter/nvim-treesitter', {'merged' : 0, 'do': 'TSUpdate'}])
   call add(plugins, ['nvim-neotest/nvim-nio', {'merged' : 0}])
   call add(plugins, ['nvim-neotest/neotest', {'merged' : 0}])
   call add(plugins, ['nvim-neotest/neotest-jest', {'merged' : 0}])
   call add(plugins, ['thenbe/neotest-playwright', {'merged' : 0}])
   call add(plugins, ['rcasia/neotest-bash', {'merged' : 0}])
-  call add(plugins, ['TheSnakeWitcher/hardhat.nvim', {'merged' : 0}])
+  call add(plugins, ['TheSnakeWitcher/hardhat.nvim', {'merged' : 0, 'depends': ['nvim-lua/plenary.nvim']}])
   call add(plugins, ['llllvvuu/neotest-foundry', {'merged' : 0}])
 
   return plugins
